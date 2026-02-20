@@ -1,0 +1,142 @@
+.roaming-container {
+  background: linear-gradient(to bottom right, #f8f8f8, #ffffff);
+  padding: 4rem 2rem;
+  min-height: 100vh;
+}
+
+/* Unique title style */
+.roaming-title {
+  text-align: center;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 3rem;
+  font-weight: lighter;
+  color: #363636;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+.roaming-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  background-color: #e60000;
+  border-radius: 2px;
+}
+
+/* Grid of cards */
+.roaming-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  row-gap: 3rem;
+}
+
+/* Card */
+.roaming-card {
+  width: 340px;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roaming-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 0.4rem;
+}
+
+.card-subtitle {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.card-price {
+  color: #e60000;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.card-duration {
+  font-size: 0.95rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.card-divider {
+  width: 100%;
+  border: none;
+  border-top: 2px dashed #e60000;
+  margin: 0 auto 1.2rem;
+}
+
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.card-features li {
+  font-size: 0.96rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-check {
+  color: #e60000;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+/* CTA Button */
+.card-activate {
+  background: linear-gradient(to right, #e60000, #cc0000);
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.card-activate:hover {
+  background: linear-gradient(to right, #cc0000, #b80000);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .roaming-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .roaming-title {
+    font-size: 2.25rem;
+  }
+
+  .card-activate {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+}

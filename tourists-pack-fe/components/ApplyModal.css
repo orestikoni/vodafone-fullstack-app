@@ -1,0 +1,253 @@
+:root{
+  --accent: #e00000;
+  --accent-2: #cc0000;
+  --muted: #6b7280;
+  --panel-bg: rgba(255,255,255,0.98);
+  --radius: 12px;
+  --soft-shadow: 0 18px 36px rgba(2,6,23,0.14);
+  --soft-shadow-2: 0 8px 18px rgba(2,6,23,0.06);
+  --input-border: rgba(2,6,23,0.06);
+  --focus: rgba(224,0,0,0.14);
+  --max-w: 820px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color-scheme: light;
+  color: #0f1724;
+}
+
+/* OVERLAY */
+.apply-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(2,6,23,0.55), rgba(2,6,23,0.40));
+}
+
+/* PANEL */
+.apply-panel{
+  width: 100%;
+  max-width: var(--max-w);
+  border-radius: calc(var(--radius));
+  background: var(--panel-bg);
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center;
+  transition: transform .16s cubic-bezier(.2,.9,.2,1), box-shadow .16s;
+  max-height: calc(100vh - 48px);
+}
+
+/* HEADER */
+.apply-header{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(2,6,23,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.94));
+}
+
+.job-title{
+  margin:0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.job-sub{
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: .92rem;
+  font-weight: 500;
+}
+
+/* header actions */
+.header-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.tiny-close{
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 10px;
+  cursor:pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* BODY LAYOUT */
+.apply-body{
+  padding: 10px;
+  gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: auto; /* allow scrolling inside panel */
+}
+
+/* Hide preview-right visually (keeps DOM so hooks order unchanged) */
+.preview-right { display: none !important; }
+
+/* FORM */
+.form-left{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+/* labels */
+.label{
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: .92rem;
+}
+
+/* input wrapper */
+.input-wrapper{
+  display:block;
+  background: linear-gradient(180deg, #fbfbfb, #ffffff);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 8px;
+  transition: box-shadow .12s, border-color .12s, transform .12s;
+  box-shadow: 0 6px 12px rgba(2,6,23,0.03) inset;
+}
+
+.input-wrapper:focus-within{
+  border-color: var(--focus);
+  box-shadow: 0 8px 28px rgba(224,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.input-wrapper input,
+.input-wrapper textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.98rem;
+  background: transparent;
+  color: #0f1724;
+}
+
+/* smaller textarea so content fits */
+.textarea-wrapper textarea{
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.45;
+  padding: 6px 0;
+}
+
+/* CV DROP */
+.cv-drop{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(2,6,23,0.08);
+  background: linear-gradient(180deg, #fff, #fbfbfb);
+  cursor: pointer;
+  transition: box-shadow .12s, transform .12s, border-color .12s;
+}
+.cv-drop:hover{ box-shadow: 0 10px 22px rgba(2,6,23,0.05); transform: translateY(-2px); border-color: rgba(2,6,23,0.10); }
+
+.cv-name{
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.01em;
+  font-size: .98rem;
+  max-width: 62ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cv-sub{
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* choose button */
+.choose-btn{
+  border: 1px solid rgba(2,6,23,0.06);
+  background: #fff;
+  padding: 7px 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .12s, box-shadow .12s;
+}
+.choose-btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px rgba(2,6,23,0.06); }
+
+/* BOTTOM ACTIONS - sticky so always reachable */
+.bottom-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top: 8px;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.98));
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+
+/* Buttons */
+/* UPDATED: solid #e00000, no shadows or hover effects */
+.primary-btn{
+  background: #e00000;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  transition: none;
+}
+.primary-btn:hover,
+.primary-btn:focus {
+  background: #e00000;
+  box-shadow: none;
+  transform: none;
+}
+
+/* secondary button kept subtle */
+.secondary-btn{
+  background: transparent;
+  border: 1px solid rgba(2,6,23,0.06);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* status messages */
+.status{
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .94rem;
+}
+
+.status-ok{ background: #ecfdf5; color: #065f46; }
+.status-err{ background: #fff1f2; color: #9f1239; }
+
+/* small screens */
+@media (max-width: 760px){
+  .apply-panel{ max-width: 96vw; max-height: calc(100vh - 28px); }
+  .textarea-wrapper textarea { min-height: 80px; }
+  .cv-drop { padding: 8px; }
+  .apply-header { padding: 8px 10px; }
+}

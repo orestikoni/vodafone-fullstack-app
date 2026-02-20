@@ -1,0 +1,142 @@
+.packages-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(to bottom right, #f8f8f8, #ffffff);
+}
+
+.row-title {
+  font-size: 1.8rem;
+  font-weight: lighter;
+  color: #363636;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Grid with max 3 columns per row */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 320px);
+  justify-content: center;
+  gap: 2rem;
+  row-gap: 2.5rem;
+  width: 100%;
+  max-width: calc(3 * 320px + 4rem); /* keep centered and limit to 3 columns visually */
+  margin: 0 auto;
+}
+
+/* If fewer than 3 items, layout still centers them.
+   Responsive adjustments: 2 columns then 1 column */
+@media (max-width: 1100px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 320px);
+    max-width: calc(2 * 320px + 2rem);
+  }
+}
+
+@media (max-width: 680px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    padding: 0 1rem;
+  }
+}
+
+/* Individual card */
+.pack-card {
+  width: 320px;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  justify-content: space-between;
+}
+
+.pack-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Title / meta */
+.pack-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 0.2rem;
+}
+
+.pack-price {
+  color: #e60000;
+  font-weight: 800;
+  font-size: 2rem;
+  margin: 0.25rem 0;
+}
+
+.pack-duration {
+  font-size: 0.95rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+/* Divider (like roaming) */
+.pack-divider {
+  width: 100%;
+  border: none;
+  border-top: 2px dashed #e60000;
+  margin: 0 auto 1.2rem;
+}
+
+/* Features */
+.pack-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.pack-features li {
+  font-size: 0.96rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pack-features li::before {
+  content: "✓";
+  color: #e60000;
+  font-weight: bold;
+  margin-right: 0.6rem;
+}
+
+/* Activate button */
+.pack-card button {
+  background: linear-gradient(to right, #e60000, #cc0000);
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  width: 100%;
+  max-width: 220px;
+}
+
+.pack-card button:hover {
+  background: linear-gradient(to right, #cc0000, #b80000);
+}
+
+/* small screens: full width CTA */
+@media (max-width: 680px) {
+  .pack-card button {
+    max-width: 100%;
+  }
+}
